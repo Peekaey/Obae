@@ -23,7 +23,7 @@ public static class ApplicationExtensions
     
         if (app?.ApplicationLifetime is ISingleViewApplicationLifetime viewApp)
         {
-            var visualRoot = viewApp.MainView?.GetVisualRoot();
+            var visualRoot = TopLevel.GetTopLevel(viewApp.MainView);
             return visualRoot as TopLevel;
         }
     
