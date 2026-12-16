@@ -2,9 +2,9 @@ name: CI/CD
 
 on:
   push:
-    branches: [ "main", "v2/main" ]
+    branches: [ "master", "v2/main" ]
   pull_request:
-    branches: [ "main", "v2/main" ]
+    branches: [ "master", "v2/main" ]
   workflow_dispatch:
 
 concurrency:
