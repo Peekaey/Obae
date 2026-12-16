@@ -16,6 +16,20 @@ sealed class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
+            .With(new SkiaOptions
+            {
+                // Keep large beatmap artwork and backdrop blur surfaces cached in VRAM for smooth 120Hz+ scrolling.
+                MaxGpuResourceSizeBytes = 256 * 1024 * 1024
+            })
+            .With(new Win32PlatformOptions
+            {
+                CompositionMode = new[]
+                {
+                    Win32CompositionMode.WinUIComposition,
+                    Win32CompositionMode.DirectComposition,
+                    Win32CompositionMode.RedirectionSurface
+                }
+            })
             .WithInterFont()
             .LogToTrace();
 }

@@ -25,39 +25,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-
-        if (OperatingSystem.IsWindows())
-        {
-            StatusBar.IsVisible = true;
-            ExtendClientAreaToDecorationsHint = true;
-        }
-        else
-        {
-            StatusBar.IsVisible = false;
-            ExtendClientAreaToDecorationsHint = false;
-        }
-    }
-
-    private void StatusBar_OnBarPressed(object sender, PointerPressedEventArgs e)
-    {
-        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
-        {
-            this.BeginMoveDrag(e);
-        }
-    }
-    private void Minimise(object sender, RoutedEventArgs e)
-    {
-        this.WindowState = WindowState.Minimized;
-    }
-
-    private void Maximise(object sender, RoutedEventArgs e)
-    {
-        this.WindowState = this.WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
-    }
-
-    private void Close(object sender, RoutedEventArgs e)
-    {
-        this.Close();
     }
     
     private void RenderSettingsPage(object? sender, Avalonia.Interactivity.RoutedEventArgs eventArgs)

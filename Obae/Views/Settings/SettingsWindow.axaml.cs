@@ -19,19 +19,6 @@ public partial class SettingsWindow : Window
         InitializeComponent();
     }
     
-    private void StatusBar_OnBarPressed(object sender, PointerPressedEventArgs e)
-    {
-        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
-        {
-            this.BeginMoveDrag(e);
-        }
-    }
-    
-    private void Close(object sender, RoutedEventArgs e)
-    {
-        this.Close();
-    }
-    
     private async void BrowseFolderButton_OnClickAsync(object sender, RoutedEventArgs e)
     {
         try
