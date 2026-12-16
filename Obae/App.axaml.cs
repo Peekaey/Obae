@@ -11,6 +11,7 @@ using System.Net.Http;
 using System.Text.Json;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
+using Avalonia.Styling;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -29,22 +30,10 @@ public partial class App : Application
 {
     private IServiceProvider _serviceProvider;
     public static IServiceProvider ServiceProvider { get; private set; }
-    
-    private StyleInclude? _lightTheme;
-    private StyleInclude? _darkTheme;
-    
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
-        _lightTheme = new StyleInclude(new Uri("avares://Obae/"))
-        {
-            Source = new Uri("avares://Obae/Themes/LightTheme.axaml")
-        };
-
-        _darkTheme = new StyleInclude(new Uri("avares://Obae/"))
-        {
-            Source = new Uri("avares://Obae/Themes/DarkTheme.axaml")
-        };
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -151,24 +140,7 @@ public partial class App : Application
     
     public void SetTheme(Themes themes)
     {
-        if (_lightTheme != null && Styles.Contains(_lightTheme))
-        {
-            Styles.Remove(_lightTheme);
-        }
-
-        if (_darkTheme != null && Styles.Contains(_darkTheme))
-        {
-            Styles.Remove(_darkTheme);
-        }
-
-        if (themes == Themes.Light && _lightTheme != null)
-        {
-            Styles.Add(_lightTheme);
-        }
-        else if (themes == Themes.Dark && _darkTheme != null)
-        {
-            Styles.Add(_darkTheme);
-        }
+        RequestedThemeVariant = themes == Themes.Dark ? ThemeVariant.Dark : ThemeVariant.Light;
     }
     
 }

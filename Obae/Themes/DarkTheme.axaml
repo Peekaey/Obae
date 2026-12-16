@@ -1,18 +1,19 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Styles.Resources>
-        <Color x:Key="PrimaryBackgroundColor">#1E1E1E</Color>
-        <Color x:Key="SecondaryBackgroundColor">#333333</Color>
-        <Color x:Key="PrimaryForegroundColor">#FFFFFF</Color>
-        <Color x:Key="CheckBoxBorderBrushColor">#FFFFFF</Color>
-        <Color x:Key="AcrylicBackgroundColor"> #000000 </Color>
-        <Color x:Key="ContrastButtonBackgroundColor">#F0F0F0</Color>
-        <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{DynamicResource PrimaryBackgroundColor}" />
-        <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{DynamicResource SecondaryBackgroundColor}" />
-        <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{DynamicResource PrimaryForegroundColor}" />
-        <SolidColorBrush x:Key="CheckBoxBorderBrush" Color="{DynamicResource CheckBoxBorderBrushColor}"></SolidColorBrush>
-        <SolidColorBrush x:Key="AcrylicBackground" Color="{DynamicResource AcrylicBackgroundColor}"></SolidColorBrush>
-        <SolidColorBrush x:Key="ContactButtonBackgroundColor" Color="{DynamicResource ContrastButtonBackgroundColor}"></SolidColorBrush>
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Fallback & text brushes -->
+    <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="#121216" />
+    <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="#1E1E26" />
+    <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="#F4F4F5" />
+    <SolidColorBrush x:Key="SecondaryForegroundBrush" Color="#A1A1AA" />
+    <SolidColorBrush x:Key="CheckBoxBorderBrush" Color="#D4D4D8" />
 
-    </Styles.Resources>
-</Styles>
+    <!-- High-contrast action buttons -->
+    <SolidColorBrush x:Key="ContrastButtonBackgroundBrush" Color="#F4F4F5" />
+    <SolidColorBrush x:Key="ContrastButtonForegroundBrush" Color="#121216" />
+
+    <!-- Frosted glass surfaces (use Opacity 0.0-1.0 to tune translucency) -->
+    <SolidColorBrush x:Key="WindowTintBrush" Color="#121216" Opacity="0.50" />
+    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#1C1C24" Opacity="0.62" />
+    <SolidColorBrush x:Key="GlassCardBrush" Color="#262630" Opacity="0.52" />
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="#FFFFFF" Opacity="0.16" />
+</ResourceDictionary>
