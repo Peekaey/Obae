@@ -10,6 +10,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.Input;
@@ -143,33 +144,11 @@ public partial class MainWindowViewModel : ViewModelBase , INotifyPropertyChange
 
     public async Task CopyImageToClipboard(Bitmap bitmap)
     {
-        var topLevel = Application.Current.GetTopLevel();
-        var clipboard = topLevel?.Clipboard;
-        if (clipboard != null)
-        {
-            using var memoryStream = new MemoryStream();
-            bitmap.Save(memoryStream);
-            memoryStream.Position = 0;
-            var bytes = memoryStream.ToArray();
+        var clipboard = Application.Current.GetTopLevel()?.Clipboard;
+        if (clipboard is null) return;
 
-            var dataObject = new DataObject();
-
-            // Add multiple formats for cross-platform compatibility
-            if (OperatingSystem.IsMacOS())
-            {
-                dataObject.Set("public.png", bytes);
-            }
-            else if (OperatingSystem.IsWindows())
-            {
-                dataObject.Set("PNG", bytes);
-            }
-            else
-            {
-                dataObject.Set("image/png", bytes);
-            }
-
-            await clipboard.SetDataObjectAsync(dataObject);
-        }
+        await clipboard.SetBitmapAsync(bitmap);
+        await clipboard.FlushAsync();
     }
     
     

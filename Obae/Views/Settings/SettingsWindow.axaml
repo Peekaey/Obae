@@ -13,8 +13,7 @@
         CanResize="False"
         TransparencyLevelHint="AcrylicBlur"
         Background="Transparent"
-        ExtendClientAreaToDecorationsHint="True"
-        ExtendClientAreaChromeHints="NoChrome">
+        ExtendClientAreaToDecorationsHint="True">
 
   <Design.DataContext>
     <vm:SettingsWindowViewModel/>
