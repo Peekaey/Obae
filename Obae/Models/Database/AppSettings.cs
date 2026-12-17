@@ -9,6 +9,7 @@ namespace Obae.Models.Database;
 
 public class AppSettings
 {
+    public bool IsOsuDirectorySaved { get; set; } = false;
     public int Id { get; set; }
     public Themes SelectedTheme { get; set; }
     public string? OsuCookieValue { get; set; }

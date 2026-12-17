@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Obae.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="700"
+             x:Class="Obae.Views.Main.BeatmapDownloaderView"
+             x:DataType="vm:BeatmapDownloaderViewModel">
+
+  <Grid>
+    <!-- Full-bleed scrollable artwork layer that glides underneath the floating frosted glass header -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  Background="Transparent"
+                  Padding="14,160,14,20">
+
+      <ItemsControl ItemsSource="{Binding BeatmapImagesBitmap}"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Vertical"
+                        Spacing="14"
+                        HorizontalAlignment="Stretch" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border HorizontalAlignment="Stretch"
+                    CornerRadius="10"
+                    BorderBrush="{DynamicResource GlassBorderBrush}"
+                    BorderThickness="1"
+                    BoxShadow="0 8 24 0 #38000000">
+              <Border CornerRadius="10"
+                      ClipToBounds="True">
+                <Image Source="{Binding}"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Stretch">
+                  <Image.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="Save As" Click="SaveImageToDisk_MenuItem" CommandParameter="{Binding}" />
+                      <MenuItem Header="Copy" Click="CopyImageToClipboard_MenuItem" CommandParameter="{Binding}" />
+                    </ContextMenu>
+                  </Image.ContextMenu>
+                </Image>
+              </Border>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <!-- Floating In-App Frosted Glass Header (blurs artwork scrolling underneath) -->
+    <Border VerticalAlignment="Top"
+            ZIndex="100"
+            Margin="14,14,14,0"
+            CornerRadius="16"
+            BoxShadow="0 10 30 0 #33000000">
+      <Border CornerRadius="16"
+              ClipToBounds="True"
+              Background="{DynamicResource GlassSurfaceBrush}"
+              BorderBrush="{DynamicResource GlassBorderBrush}"
+              BorderThickness="1"
+              BackdropEffectCache="Volatile"
+              Padding="16,12,16,14">
+        <Border.BackdropEffect>
+          <BlurEffect Radius="28" />
+        </Border.BackdropEffect>
+
+        <StackPanel Spacing="10">
+          <!-- Header Row: Title + Settings Button -->
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Enter Beatmap ID or Beatmap link"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource PrimaryForegroundBrush}" />
+
+            <Button Grid.Column="1"
+                    VerticalContentAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Padding="10,6"
+                    CornerRadius="8"
+                    Click="RenderSettingsPage"
+                    Background="{DynamicResource GlassCardBrush}"
+                    BorderBrush="{DynamicResource GlassBorderBrush}"
+                    BorderThickness="1">
+              <StackPanel Orientation="Horizontal"
+                          Spacing="6"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Center">
+                <Path Data="{StaticResource SettingsIcon}"
+                      Width="15"
+                      Height="15"
+                      Fill="{DynamicResource PrimaryForegroundBrush}" />
+                <TextBlock Text="Settings"
+                           VerticalAlignment="Center"
+                           FontSize="13"
+                           Foreground="{DynamicResource PrimaryForegroundBrush}" />
+              </StackPanel>
+            </Button>
+          </Grid>
+
+          <!-- Beatmap Input -->
+          <TextBox Text="{Binding BeatmapId}"
+                   HorizontalAlignment="Stretch"
+                   TextAlignment="Center"
+                   CornerRadius="8"
+                   PlaceholderText="Beatmap ID or Beatmap link"
+                   KeyDown="GetBeatmapForDownload" />
+
+          <!-- Status Line -->
+          <TextBlock Text="{Binding StatusMessage}"
+                     FontSize="14"
+                     HorizontalAlignment="Center"
+                     Foreground="{DynamicResource SecondaryForegroundBrush}"
+                     IsVisible="{Binding IsBusy}" />
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+
+</UserControl>

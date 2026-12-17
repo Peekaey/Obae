@@ -9,12 +9,14 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
+using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Styling;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Obae.Features.Features.ImportOsuDirectory;
 using Obae.Helpers;
 using Obae.Interfaces;
 using Obae.Models;
@@ -23,6 +25,7 @@ using Obae.Models.Enums;
 using Obae.Services;
 using Obae.ViewModels;
 using Obae.Views;
+
 
 namespace Obae;
 
@@ -51,7 +54,10 @@ public partial class App : Application
         services.AddSingleton<CachedAppSettings>();
         
         services.AddTransient<MainWindowViewModel>();
+        services.AddTransient<BeatmapDownloaderViewModel>();
         services.AddTransient<SettingsWindowViewModel>();
+        services.AddTransient<IImportOsuDirectoryHandler, ImportOsuDirectoryHandlers>();
+        services.AddTransient<ImportOsuDirectoryViewModel>();
         
 
         _serviceProvider = services.BuildServiceProvider();
@@ -65,7 +71,7 @@ public partial class App : Application
         {
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
             // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
-            desktop.MainWindow = new MainWindow
+            desktop.MainWindow = new MainWindow()
             {
                 DataContext = _serviceProvider.GetRequiredService<MainWindowViewModel>()
             };
@@ -90,6 +96,7 @@ public partial class App : Application
                 cachedSettings.SaveSettingsToDatabase = dbSettings.SaveSettingsToDatabase;
                 cachedSettings.SelectedTheme = dbSettings.SelectedTheme;
                 cachedSettings.SelectedMirrorSources = dbSettings.SelectedMirrorSources;
+                cachedSettings.IsOsuDirectorySaved = dbSettings.IsOsuDirectorySaved;
             }
         }
     }

@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:importOsuDirectory="clr-namespace:Obae.Features.Features.ImportOsuDirectory"
+             x:Class="Obae.Features.Features.ImportOsuDirectory.ImportOsuDirectoryView"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="700"
+             x:DataType="importOsuDirectory:ImportOsuDirectoryViewModel">
+
+    <StackPanel Spacing="10"
+                Margin="24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+        <TextBlock Text="Enter File Path of Installed Osu Directory"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource PrimaryForegroundBrush}" />
+        <TextBox Text="{Binding OsuDirectoryPath}"
+                 VerticalAlignment="Center"
+                 HorizontalAlignment="Stretch"
+                 CornerRadius="8">
+            <TextBox.KeyBindings>
+                <KeyBinding Gesture="Enter" Command="{Binding SubmitOsuDirectoryCommand}" />
+            </TextBox.KeyBindings>
+        </TextBox>
+        <TextBlock Text="{Binding StatusMessage}"
+                   FontSize="14"
+                   HorizontalAlignment="Center"
+                   Foreground="{DynamicResource SecondaryForegroundBrush}"
+                   IsVisible="{Binding IsBusy}" />
+
+    </StackPanel>
+
+</UserControl>

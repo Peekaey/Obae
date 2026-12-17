@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Obae.Shared.Models;
 using Obae.ViewModels;
 
 namespace Obae;

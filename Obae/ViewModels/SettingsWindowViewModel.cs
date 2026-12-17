@@ -9,6 +9,7 @@ using Avalonia;
 using Obae.Interfaces;
 using Obae.Models;
 using Obae.Models.Enums;
+using Obae.Shared.Models;
 
 namespace Obae.ViewModels;
 

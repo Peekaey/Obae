@@ -21,4 +21,6 @@ public class CachedAppSettings
         MirrorSources.Nerinyan,
         MirrorSources.BeatConnect
     };
+    
+    public bool IsOsuDirectorySaved { get; set; } = false;
 }

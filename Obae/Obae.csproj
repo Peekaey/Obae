@@ -46,4 +46,9 @@
     <ItemGroup>
       <Folder Include="Views\Main\" />
     </ItemGroup>
+    
+    <ItemGroup>
+      <ProjectReference Include="..\Obae.Features\Obae.Features.csproj" />
+      <ProjectReference Include="..\Obae.Shared\Obae.Shared.csproj" />
+    </ItemGroup>
 </Project>
